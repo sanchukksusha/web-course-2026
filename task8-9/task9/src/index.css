@@ -1,0 +1,30 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #4d4038;
+  background: #f4eee5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 0;
+  background:
+    radial-gradient(circle at 15% 20%, #f2d8c9 0 9%, transparent 28%),
+    radial-gradient(circle at 85% 80%, #d7dfca 0 10%, transparent 30%),
+    #f4eee5;
+}
+
+button, input, select { font: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #b68f76;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  body { padding: 16px 0; }
+}
