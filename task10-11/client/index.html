@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учёт доходов и расходов Zen Money">
+  <title>Zen Money</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Личные финансы</p>
+      <h1>Zen Money</h1>
+      <p>Доходы и расходы в одном спокойном месте.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <section class="summary" aria-label="Финансовая сводка">
+      <article>
+        <span>Доходы</span>
+        <strong class="income-text" id="total-income">0.00 руб.</strong>
+      </article>
+      <article>
+        <span>Расходы</span>
+        <strong class="expense-text" id="total-expense">0.00 руб.</strong>
+      </article>
+      <article>
+        <span>Баланс</span>
+        <strong id="balance">0.00 руб.</strong>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 id="transaction-form-title">Новая операция</h2>
+        <form id="transaction-form">
+          <label>
+            Сумма
+            <input name="amount" type="number" min="0.01" step="0.01" required>
+          </label>
+          <label>
+            Тип
+            <select name="type" id="transaction-type" required>
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <label>
+            Категория
+            <select name="category_id" id="transaction-category" required></select>
+          </label>
+          <label>
+            Дата
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            Комментарий
+            <input name="comment" type="text" maxlength="200">
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit" id="save-button">Добавить</button>
+            <button class="text-button hidden" type="button" id="cancel-edit">Отмена</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Новая категория</h2>
+        <form id="category-form">
+          <label>
+            Название
+            <input name="name" type="text" maxlength="50" required>
+          </label>
+          <label>
+            Тип
+            <select name="type" required>
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Создать категорию</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel filters-panel">
+      <h2>Фильтры</h2>
+      <form class="filters" id="filters-form">
+        <label>
+          Категория
+          <select name="category_id" id="filter-category">
+            <option value="">Все категории</option>
+          </select>
+        </label>
+        <label>
+          Тип
+          <select name="type">
+            <option value="">Все типы</option>
+            <option value="income">Доходы</option>
+            <option value="expense">Расходы</option>
+          </select>
+        </label>
+        <label>
+          С даты
+          <input name="from" type="date">
+        </label>
+        <label>
+          По дату
+          <input name="to" type="date">
+        </label>
+        <button class="primary-button" type="submit">Применить</button>
+        <button class="text-button" type="button" id="reset-filters">Сбросить</button>
+      </form>
+    </section>
+
+    <section class="operations-section">
+      <h2>Операции</h2>
+      <div class="transactions" id="transactions"></div>
+    </section>
+  </main>
+</body>
+</html>
