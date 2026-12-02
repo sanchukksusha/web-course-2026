@@ -54,6 +54,7 @@ export function renderTransactionCategories(categories, type, selectedId = '') {
 
 export function renderCategories(categories) {
   const selectedFilter = elements.filterCategory.value
+  const selectedTransactionCategory = elements.transactionCategory.value
   elements.filterCategory.querySelectorAll('option:not(:first-child)').forEach((option) => {
     option.remove()
   })
@@ -64,7 +65,11 @@ export function renderCategories(categories) {
   })
 
   elements.filterCategory.value = selectedFilter
-  renderTransactionCategories(categories, elements.transactionType.value)
+  renderTransactionCategories(
+    categories,
+    elements.transactionType.value,
+    selectedTransactionCategory,
+  )
 }
 
 export function renderTransactions(transactions, onEdit, onDelete) {
@@ -136,10 +141,22 @@ export function startEditing(transaction, categories) {
   elements.transactionForm.scrollIntoView({ behavior: 'smooth' })
 }
 
-export function resetTransactionForm(categories) {
+export function resetTransactionForm(categories, keepSelection = false) {
+  const selectedType = elements.transactionType.value
+  const selectedCategory = elements.transactionCategory.value
+
   elements.transactionForm.reset()
+
+  if (keepSelection) {
+    elements.transactionType.value = selectedType
+  }
+
   elements.transactionForm.elements.date.value = getToday()
-  renderTransactionCategories(categories, elements.transactionType.value)
+  renderTransactionCategories(
+    categories,
+    elements.transactionType.value,
+    keepSelection ? selectedCategory : '',
+  )
   elements.transactionFormTitle.textContent = 'Новая операция'
   elements.saveButton.textContent = 'Добавить'
   elements.cancelEditButton.classList.add('hidden')

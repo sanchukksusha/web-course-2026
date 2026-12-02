@@ -50,6 +50,7 @@ async function saveTransaction(event) {
   event.preventDefault()
   const data = getTransactionData()
   const errorMessage = validateTransaction(data)
+  const keepSelection = state.editingId === null
 
   if (errorMessage) {
     ui.showMessage(errorMessage, 'error')
@@ -66,7 +67,7 @@ async function saveTransaction(event) {
     }
 
     state.editingId = null
-    ui.resetTransactionForm(state.categories)
+    ui.resetTransactionForm(state.categories, keepSelection)
     await loadTransactions()
   } catch (error) {
     ui.showMessage(error.message, 'error')
