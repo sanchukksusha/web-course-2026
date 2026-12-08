@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import {
   deleteTransaction,
   getCategories,
@@ -196,7 +197,9 @@ export default function TransactionsView() {
                 ) : (
                   <>
                     <div className="transaction-info">
-                      <strong>{transaction.category_name}</strong>
+                      <Link className="details-link" href={`/transaction/${transaction.id}`}>
+                        {transaction.category_name}
+                      </Link>
                       <p>{transaction.date}{transaction.comment ? ` · ${transaction.comment}` : ''}</p>
                     </div>
                     <strong className="transaction-amount">

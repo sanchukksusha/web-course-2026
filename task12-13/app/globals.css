@@ -56,6 +56,8 @@ input:focus, select:focus { outline: 3px solid #b68f7630; border-color: #b68f76;
 .transaction.income { border-left-color: var(--income); }
 .transaction.expense { border-left-color: var(--expense); }
 .transaction-info p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.details-link { color: #5d493e; font-weight: 700; }
+.details-link:hover { color: var(--brown); text-decoration: underline; }
 .transaction-amount { font-size: 18px; }
 .income .transaction-amount { color: var(--income); }
 .expense .transaction-amount { color: var(--expense); }
@@ -65,6 +67,17 @@ input:focus, select:focus { outline: 3px solid #b68f7630; border-color: #b68f76;
 .empty-message { padding: 28px; color: var(--muted); text-align: center; background: #fffaf1aa; border: 1px dashed #d8c4b0; border-radius: 15px; }
 .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; padding-bottom: 60px; }
 .form-page .message { margin-top: 18px; }
+.details-page { max-width: 720px; padding-bottom: 60px; }
+.details-card { padding: 32px; background: var(--paper); border: 1px solid var(--border); border-top: 6px solid; border-radius: 20px; box-shadow: 0 12px 30px #74594712; }
+.details-card.income { border-top-color: var(--income); }
+.details-card.expense { border-top-color: var(--expense); }
+.details-type { margin: 0 0 10px; color: var(--muted); }
+.details-list { display: grid; gap: 14px; margin: 24px 0; }
+.details-list div { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.details-list dt { color: var(--muted); }
+.details-list dd { margin: 0; font-weight: 700; text-align: right; }
+.back-link { display: inline-block; color: var(--brown-dark); font-weight: 700; }
+.back-link:hover { text-decoration: underline; }
 
 @media (max-width: 760px) {
   .summary, .layout { grid-template-columns: 1fr; }

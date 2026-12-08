@@ -36,6 +36,10 @@ export function getTransactions(filters = {}) {
   return request(`/api/transactions${suffix}`)
 }
 
+export function getTransaction(id) {
+  return request(`/api/transactions/${id}`)
+}
+
 export function createTransaction(transaction) {
   return request('/api/transactions', {
     method: 'POST',
